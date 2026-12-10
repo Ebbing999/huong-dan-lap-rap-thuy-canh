@@ -1,0 +1,1042 @@
+{
+  "projectTitle": "Mô Hình Thủy Canh 3 Tầng Tưới Tự Động",
+  "sourceBlendFile": "mo_hinh_thuy_canh_3_tang_tuoi_tu_dong.blend",
+  "unitDefault": "cm",
+  "summarySpecs": {
+    "cabinetSizeCm": "50.5 × 30.9 × 79.8 cm",
+    "totalFootprintCm": "66.9 × 30.9 × 79.8 cm",
+    "tiers": 3,
+    "netCups": 18,
+    "tierPitchCm": 25.4,
+    "ledBars": 6
+  },
+  "steps": [
+    {
+      "id": "step-00",
+      "stepNumber": 0,
+      "shortTitle": "Tổng quan",
+      "title": "Tổng quan mô hình thủy canh 3 tầng tưới tự động",
+      "subtitle": "Kiểm tra tổng thể kích thước lắp đặt và bố trí không gian trước khi bắt đầu",
+      "duration": "5 phút",
+      "difficulty": "Chuẩn bị",
+      "image": "assets/images/step-00.jpg",
+      "imageWidth": 1280,
+      "imageHeight": 960,
+      "instructions": [
+        "Đặt mô hình trên mặt bàn hoặc kệ phẳng chịu lực tối thiểu 25 kg, gần nguồn điện 220V (cấp cho adapter 12V) và tránh ánh nắng gắt trực tiếp.",
+        "Chừa khoảng trống phía bên phải ít nhất 20 cm để bố trí bình chứa dung dịch dinh dưỡng, bơm chìm 12V và bộ hẹn giờ tưới tự động.",
+        "Kiểm tra đủ 6 nhóm linh kiện chính: khung nhôm định hình 3 tầng, hệ đèn LED quang hợp, 3 khay thủy canh + 18 rọ, bộ vách mica đa lớp, hệ tưới tuần hoàn và 18 cây giống."
+      ],
+      "tips": [
+        "Tổng bề ngang cả kệ và trạm tưới là 66.9 cm (riêng phần tủ rộng 44.4 cm chưa tính vách mica hoặc 50.5 cm tính cả mica).",
+        "Nên dùng cân điện tử hoặc ca đong để pha dung dịch dinh dưỡng EC/pH chuẩn trước khi đổ vào bình chứa."
+      ],
+      "bom": [
+        {
+          "partId": "overall-frame",
+          "name": "Khung tủ thủy canh 3 tầng (phủ bì mica)",
+          "qty": "1 bộ",
+          "sizeCm": "50.5 × 30.9 × 79.8"
+        },
+        {
+          "partId": "overall-total",
+          "name": "Tổng không gian lắp đặt (kèm trạm tưới)",
+          "qty": "1 hệ",
+          "sizeCm": "66.9 × 30.9 × 79.8"
+        },
+        {
+          "partId": "overall-trays",
+          "name": "Khay trồng thủy canh 6 hốc",
+          "qty": "3 bộ (18 hốc)",
+          "sizeCm": "37.2 × 20.8 × 7.2"
+        },
+        {
+          "partId": "overall-reservoir",
+          "name": "Bình chứa & bộ hẹn giờ tưới 12V",
+          "qty": "1 trạm",
+          "sizeCm": "14.4 × 21.2 × 18.2"
+        }
+      ],
+      "checklist": [
+        "Đã kiểm tra mặt bằng lắp đặt tối thiểu 70 × 35 cm",
+        "Đã đối chiếu đầy đủ các nhóm linh kiện trước khi lắp",
+        "Đã chuẩn bị tua-vít lục giác, băng tan và nguồn điện 12V"
+      ],
+      "dimensions": [
+        {
+          "id": "d0-height",
+          "type": "linear",
+          "label": "Cao tổng thể",
+          "valueCm": 79.8,
+          "p1": [
+            366.2,
+            816.0
+          ],
+          "p2": [
+            355.5,
+            112.4
+          ],
+          "offset": [
+            -90,
+            0
+          ],
+          "color": "#fbbf24",
+          "partRef": "overall-frame"
+        },
+        {
+          "id": "d0-frame-w",
+          "type": "linear",
+          "label": "Rộng khung tủ",
+          "valueCm": 44.4,
+          "p1": [
+            354.0,
+            112.6
+          ],
+          "p2": [
+            719.9,
+            82.2
+          ],
+          "offset": [
+            0,
+            -52
+          ],
+          "color": "#38bdf8",
+          "partRef": "overall-frame"
+        },
+        {
+          "id": "d0-total-w",
+          "type": "linear",
+          "label": "Tổng ngang cả trạm tưới",
+          "valueCm": 66.9,
+          "p1": [
+            343.8,
+            812.2
+          ],
+          "p2": [
+            900.3,
+            905.0
+          ],
+          "offset": [
+            0,
+            56
+          ],
+          "color": "#34d399",
+          "partRef": "overall-total"
+        },
+        {
+          "id": "d0-depth",
+          "type": "linear",
+          "label": "Sâu phủ bì",
+          "valueCm": 30.9,
+          "p1": [
+            734.5,
+            85.2
+          ],
+          "p2": [
+            843.6,
+            125.7
+          ],
+          "offset": [
+            55,
+            -24
+          ],
+          "color": "#f472b6",
+          "partRef": "overall-frame"
+        }
+      ]
+    },
+    {
+      "id": "step-01",
+      "stepNumber": 1,
+      "shortTitle": "Bước 1: Khung 3 tầng",
+      "title": "Bước 1: Lắp khung sườn 3 tầng và các tấm sàn",
+      "subtitle": "Dựng 4 trụ đứng, bắt 16 khớp góc, 16 thanh giằng và 4 tấm sàn đỡ tầng",
+      "duration": "20 phút",
+      "difficulty": "Cơ bản",
+      "image": "assets/images/step-01.jpg",
+      "imageWidth": 1280,
+      "imageHeight": 960,
+      "instructions": [
+        "Gắn 4 chân đế chống trượt (2.8 × 2.8 × 1.2 cm) vào đáy 4 trụ đứng cao 78.6 cm.",
+        "Lắp cụm sàn đáy (cao độ z = 1.8 cm): nối 2 thanh giằng ngang 40.6 cm và 2 thanh giằng sâu 22.6 cm qua 4 khớp góc, sau đó đặt tấm Deck_Board_0 (43.6 × 25.6 × 1.2 cm) lên trên.",
+        "Tiếp tục lắp các tầng sàn 1 (z = 27.2 cm), tầng 2 (z = 52.6 cm) và tầng nóc (z = 78.0 cm) giữ khoảng cách đều 25.4 cm giữa mỗi tầng.",
+        "Cố định tấm Top_Cap_Trim (40.0 × 22.0 × 0.8 cm) lên mặt trên cùng và siết chặt toàn bộ khớp góc bằng lục giác."
+      ],
+      "tips": [
+        "Đặt khung trên mặt phẳng trước khi siết cứng ốc để 4 chân tiếp xúc đều, không bị bập bênh.",
+        "Khoảng cách thông thủy giữa 2 mặt sàn liên tiếp là 24.2 cm (tâm sàn cách nhau 25.4 cm)."
+      ],
+      "bom": [
+        {
+          "partId": "post",
+          "name": "Trụ đứng hợp kim (1.8 × 1.8 cm)",
+          "qty": "4 thanh",
+          "sizeCm": "78.6"
+        },
+        {
+          "partId": "rail-fb",
+          "name": "Thanh giằng ngang trước/sau (1.4 × 1.4 cm)",
+          "qty": "8 thanh",
+          "sizeCm": "40.6"
+        },
+        {
+          "partId": "rail-lr",
+          "name": "Thanh giằng cạnh trái/phải (1.4 × 1.4 cm)",
+          "qty": "8 thanh",
+          "sizeCm": "22.6"
+        },
+        {
+          "partId": "deck",
+          "name": "Tấm sàn đỡ tầng Deck_Board (dày 1.2 cm)",
+          "qty": "4 tấm",
+          "sizeCm": "43.6 × 25.6"
+        },
+        {
+          "partId": "corner",
+          "name": "Khớp nối góc 3 chiều",
+          "qty": "16 cái",
+          "sizeCm": "2.2 × 2.2 × 1.8"
+        },
+        {
+          "partId": "foot",
+          "name": "Chân đế cao su",
+          "qty": "4 cái",
+          "sizeCm": "2.8 × 2.8 × 1.2"
+        }
+      ],
+      "checklist": [
+        "4 chân đế lắp chắc chắn và đứng cân bằng",
+        "Khoảng cách giữa các tầng đo đúng 25.4 cm (tâm-tâm)",
+        "Các khớp góc đã siết chặt, khung vuông góc"
+      ],
+      "dimensions": [
+        {
+          "id": "d1-post-h",
+          "type": "linear",
+          "label": "Chiều cao phủ bì khung",
+          "valueCm": 79.8,
+          "p1": [
+            366.2,
+            816.0
+          ],
+          "p2": [
+            355.5,
+            112.4
+          ],
+          "offset": [
+            -85,
+            0
+          ],
+          "color": "#fbbf24",
+          "partRef": "post"
+        },
+        {
+          "id": "d1-tier-gap",
+          "type": "linear",
+          "label": "Khoảng cách giữa các tầng",
+          "valueCm": 25.4,
+          "p1": [
+            362.6,
+            582.2
+          ],
+          "p2": [
+            359.2,
+            358.4
+          ],
+          "offset": [
+            62,
+            0
+          ],
+          "color": "#34d399",
+          "partRef": "deck"
+        },
+        {
+          "id": "d1-width",
+          "type": "linear",
+          "label": "Rộng khung (phủ bì)",
+          "valueCm": 44.4,
+          "p1": [
+            354.2,
+            123.5
+          ],
+          "p2": [
+            719.9,
+            94.6
+          ],
+          "offset": [
+            0,
+            -52
+          ],
+          "color": "#38bdf8",
+          "partRef": "rail-fb"
+        },
+        {
+          "id": "d1-depth",
+          "type": "linear",
+          "label": "Sâu khung (phủ bì)",
+          "valueCm": 26.4,
+          "p1": [
+            719.0,
+            100.5
+          ],
+          "p2": [
+            814.1,
+            133.0
+          ],
+          "offset": [
+            52,
+            -20
+          ],
+          "color": "#f472b6",
+          "partRef": "rail-lr"
+        },
+        {
+          "id": "d1-deck-w",
+          "type": "linear",
+          "label": "Chiều dài tấm sàn",
+          "valueCm": 43.6,
+          "p1": [
+            368.4,
+            800.5
+          ],
+          "p2": [
+            713.8,
+            856.1
+          ],
+          "offset": [
+            0,
+            52
+          ],
+          "color": "#fbbf24",
+          "partRef": "deck"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "stepNumber": 2,
+      "shortTitle": "Bước 2: Đèn LED",
+      "title": "Bước 2: Lắp hệ thống 6 thanh đèn LED quang hợp",
+      "subtitle": "Gắn 12 ngàm kẹp dưới mặt trần mỗi tầng và lắp 2 thanh LED song song/tầng",
+      "duration": "15 phút",
+      "difficulty": "Cơ bản",
+      "image": "assets/images/step-02.jpg",
+      "imageWidth": 1280,
+      "imageHeight": 960,
+      "instructions": [
+        "Ở mặt dưới của mỗi tấm sàn tầng trên (Deck_Board_1, 2, 3), gắn 4 ngàm kẹp LED_Clip thành 2 hàng song song (2 ngàm/thanh đèn).",
+        "Bấm 6 thanh đèn LED (dài 34.0 cm tính phần tản sáng; cả máng nhôm + đầu chụp là 35.2 cm) vào các ngàm kẹp: tầng 1 (5000K), tầng 2 (Grow full-spectrum), tầng 3 (6500K).",
+        "Luồn dây nối tiếp các thanh LED về phía mép phải phía sau để chuẩn bị đấu về bộ điều khiển trung tâm."
+      ],
+      "tips": [
+        "Đặt thanh LED cân giữa theo chiều ngang (cách mép khung mỗi bên ~3.4 cm) để ánh sáng phủ đều cả 6 rọ cây.",
+        "Kiểm tra nắp chụp đầu đèn (LED_Cap) kín khít để chống hơi ẩm từ dung dịch thủy canh."
+      ],
+      "bom": [
+        {
+          "partId": "led-bar",
+          "name": "Thanh đèn LED quang hợp (cả máng)",
+          "qty": "6 thanh",
+          "sizeCm": "35.2 × 1.8 × 0.9"
+        },
+        {
+          "partId": "led-diffuser",
+          "name": "Mặt tản sáng LED_Diffuser",
+          "qty": "6 thanh",
+          "sizeCm": "34.0 × 1.3 × 0.4"
+        },
+        {
+          "partId": "led-clip",
+          "name": "Ngàm kẹp cố định đèn LED",
+          "qty": "12 cái",
+          "sizeCm": "1.0 × 2.2 × 0.6"
+        },
+        {
+          "partId": "led-cap",
+          "name": "Đầu chụp bảo vệ chống ẩm",
+          "qty": "12 cái",
+          "sizeCm": "0.8 × 2.0 × 1.1"
+        }
+      ],
+      "checklist": [
+        "Đã gắn đủ 2 thanh LED song song cho mỗi tầng (tổng 6 thanh)",
+        "Thanh LED được kẹp chắc vào ngàm, không xê dịch",
+        "Đầu dây nguồn LED dẫn gọn về góc phải sau"
+      ],
+      "dimensions": [
+        {
+          "id": "d2-led-len",
+          "type": "linear",
+          "label": "Dài thanh tản sáng LED",
+          "valueCm": 34.0,
+          "p1": [
+            436.5,
+            157.4
+          ],
+          "p2": [
+            707.0,
+            139.8
+          ],
+          "offset": [
+            0,
+            -48
+          ],
+          "color": "#38bdf8",
+          "partRef": "led-diffuser"
+        },
+        {
+          "id": "d2-t1-h",
+          "type": "linear",
+          "label": "Cao độ đèn tầng 1",
+          "valueCm": 25.5,
+          "p1": [
+            439.3,
+            802.1
+          ],
+          "p2": [
+            436.9,
+            589.5
+          ],
+          "offset": [
+            -64,
+            0
+          ],
+          "color": "#fbbf24",
+          "partRef": "led-bar"
+        },
+        {
+          "id": "d2-t2-h",
+          "type": "linear",
+          "label": "Cao độ đèn tầng 2",
+          "valueCm": 50.9,
+          "p1": [
+            366.2,
+            816.0
+          ],
+          "p2": [
+            359.5,
+            373.5
+          ],
+          "offset": [
+            -96,
+            0
+          ],
+          "color": "#34d399",
+          "partRef": "led-bar"
+        },
+        {
+          "id": "d2-led-cap",
+          "type": "callout",
+          "label": "Đầu chụp & ngàm kẹp",
+          "valueCm": 35.2,
+          "p1": [
+            711.3,
+            369.6
+          ],
+          "offset": [
+            105,
+            -24
+          ],
+          "color": "#f472b6",
+          "partRef": "led-bar",
+          "customText": "Máng LED dài 35.2 cm"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "stepNumber": 3,
+      "shortTitle": "Bước 3: Khay & rọ",
+      "title": "Bước 3: Đặt 3 khay thủy canh, nắp khay và 18 rọ trồng",
+      "subtitle": "Lắp thước thăm mực nước, đặt khay chính giữa các tầng và gắn rọ + mút xốp",
+      "duration": "15 phút",
+      "difficulty": "Dễ",
+      "image": "assets/images/step-03.jpg",
+      "imageWidth": 1280,
+      "imageHeight": 960,
+      "instructions": [
+        "Gắn thanh đo mực nước (WaterGauge, 2.2 × 5.0 cm) ở mặt trước bên trái mỗi khay thủy canh.",
+        "Đặt lần lượt 3 khay trồng (37.2 × 20.8 × 7.2 cm) vào chính giữa các tấm sàn tầng 1, tầng 2 và tầng 3.",
+        "Đậy nắp khay (36.8 × 20.4 × 0.5 cm), đặt 6 rọ trồng Ø 5.0 cm (cao 3.9 cm) kèm mút xốp 2.4 × 2.4 cm vào từng lỗ trên mỗi nắp."
+      ],
+      "tips": [
+        "Khoảng cách từ mặt nắp khay lên tới đèn LED tầng đó là ~15.5 cm, vừa tối ưu cường độ sáng cho rau ăn lá.",
+        "Khi châm nước ban đầu, giữ mực dung dịch cao khoảng 4.6 cm để đáy rọ vừa chạm nhẹ mặt nước."
+      ],
+      "bom": [
+        {
+          "partId": "tray",
+          "name": "Khay thủy canh chính (Tray_Tier)",
+          "qty": "3 khay",
+          "sizeCm": "37.2 × 20.8 × 7.2"
+        },
+        {
+          "partId": "tray-lid",
+          "name": "Nắp khay đục 6 lỗ (TrayLid)",
+          "qty": "3 nắp",
+          "sizeCm": "36.8 × 20.4 × 0.5"
+        },
+        {
+          "partId": "netcup",
+          "name": "Rọ trồng thủy canh NetCup",
+          "qty": "18 rọ",
+          "sizeCm": "Ø 5.0 × cao 3.9"
+        },
+        {
+          "partId": "foam",
+          "name": "Mút xốp ươm hạt FoamPlug",
+          "qty": "18 viên",
+          "sizeCm": "2.4 × 2.4 × 1.4"
+        },
+        {
+          "partId": "gauge",
+          "name": "Thước báo mực nước",
+          "qty": "3 thanh",
+          "sizeCm": "2.2 × 0.3 × 5.0"
+        }
+      ],
+      "checklist": [
+        "3 khay đặt cân giữa 3 tầng, không cấn vào trụ khung",
+        "Đã lắp đủ 18 rọ trồng và 18 viên mút xốp",
+        "Thước báo mực nước hướng ra mặt trước để dễ quan sát"
+      ],
+      "dimensions": [
+        {
+          "id": "d3-tray-w",
+          "type": "linear",
+          "label": "Chiều dài khay",
+          "valueCm": 37.2,
+          "p1": [
+            397.7,
+            353.0
+          ],
+          "p2": [
+            696.9,
+            353.7
+          ],
+          "offset": [
+            0,
+            38
+          ],
+          "color": "#38bdf8",
+          "partRef": "tray"
+        },
+        {
+          "id": "d3-tray-h",
+          "type": "linear",
+          "label": "Chiều cao khay",
+          "valueCm": 7.2,
+          "p1": [
+            400.6,
+            576.0
+          ],
+          "p2": [
+            399.8,
+            513.3
+          ],
+          "offset": [
+            -65,
+            0
+          ],
+          "color": "#fbbf24",
+          "partRef": "tray"
+        },
+        {
+          "id": "d3-tray-d",
+          "type": "linear",
+          "label": "Chiều rộng khay",
+          "valueCm": 20.8,
+          "p1": [
+            697.1,
+            282.7
+          ],
+          "p2": [
+            774.1,
+            289.3
+          ],
+          "offset": [
+            52,
+            -20
+          ],
+          "color": "#f472b6",
+          "partRef": "tray"
+        },
+        {
+          "id": "d3-netcup",
+          "type": "callout",
+          "label": "Rọ trồng Ø 5.0 cm",
+          "valueCm": 5.0,
+          "p1": [
+            480.4,
+            284.0
+          ],
+          "offset": [
+            -95,
+            -45
+          ],
+          "color": "#34d399",
+          "partRef": "netcup",
+          "customText": "Rọ Ø 5.0 × 3.9 cm"
+        },
+        {
+          "id": "d3-gauge",
+          "type": "callout",
+          "label": "Thước mực nước",
+          "valueCm": 5.0,
+          "p1": [
+            445.6,
+            767.4
+          ],
+          "offset": [
+            -100,
+            20
+          ],
+          "color": "#fbbf24",
+          "partRef": "gauge",
+          "customText": "Thước cao 5.0 cm (nước 4.6 cm)"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "stepNumber": 4,
+      "shortTitle": "Bước 4: Vách Mica",
+      "title": "Bước 4: Lắp bộ vách Mica chắn nhiều lớp & trụ Standoff",
+      "subtitle": "Ốp tấm phản quang sau, vách hông 3 lớp và cửa mica trong phía trước",
+      "duration": "25 phút",
+      "difficulty": "Trung bình",
+      "image": "assets/images/step-04.jpg",
+      "imageWidth": 1280,
+      "imageHeight": 960,
+      "instructions": [
+        "Lắp tấm phản quang mặt lưng (Mica_Back_L1_Reflector) và khung lưng (Mica_Back_L2_Frame) vào mặt sau của kệ.",
+        "Cố định các trụ ốc Standoff (dài 3.4 cm) tại các điểm góc hông và mặt trước để tạo khe hở đa lớp thông thoáng.",
+        "Lần lượt lắp vách mica trong bên trái/phải (L1), khung viền mờ (L2) và các thanh nhấn trang trí (L3 AccentBand & VertFin).",
+        "Cuối cùng gắn cánh cửa mica trong phía trước (Mica_Front_L1_ClearDoor) kèm tay nắm (Mica_Front_L1_Handle) và biển tầng."
+      ],
+      "tips": [
+        "Lớp mica đa tầng giúp giữ độ ẩm ổn định cho cây, tăng phản xạ ánh sáng LED và vẫn chừa khe đối lưu không khí.",
+        "Bóc lớp giấy bảo vệ trên tấm mica trước khi bắt trụ Standoff; không siết quá căng gây nứt góc mica."
+      ],
+      "bom": [
+        {
+          "partId": "mica-front",
+          "name": "Cửa mica trong suốt mặt trước + viền mờ",
+          "qty": "1 bộ",
+          "sizeCm": "44.4 × 77.6"
+        },
+        {
+          "partId": "mica-side",
+          "name": "Vách mica hông trái/phải 3 lớp",
+          "qty": "2 bộ",
+          "sizeCm": "25.2 × 77.6"
+        },
+        {
+          "partId": "mica-back",
+          "name": "Tấm phản quang & khung lưng",
+          "qty": "1 bộ",
+          "sizeCm": "36.3 × 77.8"
+        },
+        {
+          "partId": "standoff",
+          "name": "Ốc trụ Inox Standoff",
+          "qty": "24 bộ",
+          "sizeCm": "Ø 1.1 × dài 3.4"
+        }
+      ],
+      "checklist": [
+        "Tấm phản quang mặt sau áp sát đúng vị trí",
+        "Các trụ Standoff siết vừa tay, các lớp mica song song nhau",
+        "Cửa mica trước đóng mở trơn tru, tay nắm chắc chắn"
+      ],
+      "dimensions": [
+        {
+          "id": "d4-full-w",
+          "type": "linear",
+          "label": "Rộng phủ bì (có vách Mica)",
+          "valueCm": 50.5,
+          "p1": [
+            400.8,
+            139.8
+          ],
+          "p2": [
+            796.6,
+            111.2
+          ],
+          "offset": [
+            0,
+            -56
+          ],
+          "color": "#38bdf8",
+          "partRef": "mica-side"
+        },
+        {
+          "id": "d4-full-h",
+          "type": "linear",
+          "label": "Chiều cao vách Mica",
+          "valueCm": 77.8,
+          "p1": [
+            350.7,
+            801.6
+          ],
+          "p2": [
+            339.8,
+            123.2
+          ],
+          "offset": [
+            -85,
+            0
+          ],
+          "color": "#fbbf24",
+          "partRef": "mica-back"
+        },
+        {
+          "id": "d4-full-d",
+          "type": "linear",
+          "label": "Sâu phủ bì (trước-sau)",
+          "valueCm": 30.9,
+          "p1": [
+            734.5,
+            93.8
+          ],
+          "p2": [
+            843.5,
+            132.9
+          ],
+          "offset": [
+            56,
+            -24
+          ],
+          "color": "#f472b6",
+          "partRef": "mica-front"
+        },
+        {
+          "id": "d4-standoff",
+          "type": "callout",
+          "label": "Trụ Standoff 3.4 cm",
+          "valueCm": 3.4,
+          "p1": [
+            738.4,
+            104.2
+          ],
+          "offset": [
+            90,
+            -25
+          ],
+          "color": "#34d399",
+          "partRef": "standoff",
+          "customText": "Ốc trụ Standoff dài 3.4 cm"
+        }
+      ]
+    },
+    {
+      "id": "step-05",
+      "stepNumber": 5,
+      "shortTitle": "Bước 5: Tưới tự động",
+      "title": "Bước 5: Lắp hệ thống bơm, bình chứa và ống tưới tuần hoàn",
+      "subtitle": "Kết nối bình chứa bên phải, máy bơm 12V, bộ hẹn giờ và hệ ống cấp - tràn - hồi",
+      "duration": "25 phút",
+      "difficulty": "Chuyên sâu",
+      "image": "assets/images/step-05.jpg",
+      "imageWidth": 1280,
+      "imageHeight": 960,
+      "instructions": [
+        "Đặt tấm lót cao su (14.4 × 21.2 cm) bên phải tủ, đặt bình chứa dung dịch (13.2 × 20.0 × 6.8 cm) lên trên và thả máy bơm chìm 12V (4.4 × 5.2 × 3.6 cm) vào khoang sau của bình.",
+        "Đậy nắp bình chứa, gắn cổ đế + bộ hẹn giờ kỹ thuật số (Timer_Box 8.8 × 6.8 cm, mặt đồng hồ ở cao độ 14.5 cm) lên nắp bình.",
+        "Lắp khớp xuyên thành (Bulkhead) vào các khay và đi ống cấp chính từ vòi bơm qua van tiết lưu (Supply_FlowValve) lên vòi phun tầng 3.",
+        "Lắp 2 đoạn ống tràn liên tầng dài 23.6 cm (Tầng 3 → Tầng 2 bên phải, Tầng 2 → Tầng 1 bên trái qua lỗ Grommet trên sàn) và ống hồi 10.8 cm từ Tầng 1 về lại bình chứa.",
+        "Đấu dây điện từ bơm chìm và trục dây đèn LED vào bộ hẹn giờ, cắm nguồn adapter 12V."
+      ],
+      "tips": [
+        "Luôn kiểm tra gioăng cao su ở các đầu Bulkhead và van tiết lưu để tránh rò rỉ nước khi bơm chạy.",
+        "Cài đặt chu kỳ hẹn giờ gợi ý: bơm tuần hoàn 15 phút mỗi 2 giờ để sục oxy và cân bằng dinh dưỡng đều cả 3 tầng."
+      ],
+      "bom": [
+        {
+          "partId": "reservoir",
+          "name": "Bình chứa dung dịch + nắp & đế cao su",
+          "qty": "1 bộ",
+          "sizeCm": "13.2 × 20.0 × 6.8"
+        },
+        {
+          "partId": "pump",
+          "name": "Máy bơm chìm 12V DC",
+          "qty": "1 cái",
+          "sizeCm": "4.4 × 5.2 × 3.6"
+        },
+        {
+          "partId": "timer",
+          "name": "Bộ hẹn giờ điều khiển thông minh",
+          "qty": "1 bộ",
+          "sizeCm": "8.8 × 3.2 × 6.8"
+        },
+        {
+          "partId": "pipe-overflow",
+          "name": "Ống tràn liên tầng (T3→T2, T2→T1)",
+          "qty": "2 đoạn",
+          "sizeCm": "23.6"
+        },
+        {
+          "partId": "pipe-return",
+          "name": "Ống hồi từ tầng 1 về bình",
+          "qty": "1 đoạn",
+          "sizeCm": "10.8"
+        },
+        {
+          "partId": "valve",
+          "name": "Van điều chỉnh lưu lượng + Bulkhead",
+          "qty": "1 van + 4 khớp",
+          "sizeCm": "1.5 × 2.2"
+        }
+      ],
+      "checklist": [
+        "Máy bơm đặt ngập dưới mực nước bình chứa và nối dây vào Timer",
+        "Ống cấp đi qua van chỉnh lưu lượng lên đầu phun tầng 3",
+        "Ống tràn 3→2→1 và ống hồi về bình kín nước, không bị gập",
+        "Đã test thử chu trình bơm 1 phút không rò rỉ"
+      ],
+      "dimensions": [
+        {
+          "id": "d5-total-w",
+          "type": "linear",
+          "label": "Tổng ngang cả hệ tưới",
+          "valueCm": 66.9,
+          "p1": [
+            359.6,
+            805.5
+          ],
+          "p2": [
+            909.6,
+            895.4
+          ],
+          "offset": [
+            0,
+            56
+          ],
+          "color": "#34d399",
+          "partRef": "reservoir"
+        },
+        {
+          "id": "d5-res-w",
+          "type": "linear",
+          "label": "Bề rộng bình chứa",
+          "valueCm": 13.2,
+          "p1": [
+            770.2,
+            868.8
+          ],
+          "p2": [
+            894.0,
+            888.9
+          ],
+          "offset": [
+            0,
+            36
+          ],
+          "color": "#38bdf8",
+          "partRef": "reservoir"
+        },
+        {
+          "id": "d5-timer-h",
+          "type": "linear",
+          "label": "Cao độ tâm bộ hẹn giờ",
+          "valueCm": 14.5,
+          "p1": [
+            872.2,
+            846.0
+          ],
+          "p2": [
+            873.9,
+            714.4
+          ],
+          "offset": [
+            76,
+            0
+          ],
+          "color": "#fbbf24",
+          "partRef": "timer"
+        },
+        {
+          "id": "d5-overflow",
+          "type": "callout",
+          "label": "Ống tràn liên tầng",
+          "valueCm": 23.6,
+          "p1": [
+            754.7,
+            417.9
+          ],
+          "offset": [
+            88,
+            -22
+          ],
+          "color": "#f472b6",
+          "partRef": "pipe-overflow",
+          "customText": "Ống tràn cao 23.6 cm"
+        },
+        {
+          "id": "d5-return",
+          "type": "callout",
+          "label": "Ống hồi về bình",
+          "valueCm": 10.8,
+          "p1": [
+            763.3,
+            788.5
+          ],
+          "offset": [
+            95,
+            -38
+          ],
+          "color": "#38bdf8",
+          "partRef": "pipe-return",
+          "customText": "Ống hồi dài 10.8 cm"
+        }
+      ]
+    },
+    {
+      "id": "step-06",
+      "stepNumber": 6,
+      "shortTitle": "Bước 6: Cây & vận hành",
+      "title": "Bước 6: Đặt cây giống, pha dinh dưỡng & hoàn thiện vận hành",
+      "subtitle": "Gắn 18 cây con vào rọ, kiểm tra độ ngập rễ 4.6 cm và kích hoạt chế độ tự động",
+      "duration": "10 phút",
+      "difficulty": "Hoàn tất",
+      "image": "assets/images/step-06.jpg",
+      "imageWidth": 1280,
+      "imageHeight": 960,
+      "instructions": [
+        "Pha dung dịch dinh dưỡng thủy canh vào bình chứa (giữ mực nước trong khay khoảng 4.6 cm, bình chứa ở mức vạch chuẩn).",
+        "Đặt nhẹ 18 cây giống (tán cao trung bình 4.1 – 5.0 cm, bộ rễ dài 4.6 cm) xuyên qua mút xốp vào 18 rọ trên 3 tầng sao cho chóp rễ chạm vào dung dịch.",
+        "Bật công tắc đèn LED cho từng tầng trên bộ điều khiển và cài giờ tưới tự động (màn hình hiển thị thời gian thực).",
+        "Đóng cửa mica trước, quan sát chu kỳ tuần hoàn đầu tiên để đảm bảo nước tràn đều qua cả 3 tầng và hồi êm về bình."
+      ],
+      "tips": [
+        "Trong 3 ngày đầu mới chuyển cây lên giàn, để mực nước cao hơn một chút để rễ non không bị khô.",
+        "Vệ sinh lưới chắn rác ở đầu hút máy bơm (Submersible_Pump_Grate) mỗi 2 tuần/lần."
+      ],
+      "bom": [
+        {
+          "partId": "plants",
+          "name": "Cây giống thủy canh (tán 4.1–5.0 cm)",
+          "qty": "18 cây (6/tầng)",
+          "sizeCm": "Tán Ø ~11–14 × cao 4.6"
+        },
+        {
+          "partId": "roots",
+          "name": "Chiều sâu rễ thả trong khay",
+          "qty": "18 cụm rễ",
+          "sizeCm": "Dài 4.6 cm"
+        },
+        {
+          "partId": "nutrient",
+          "name": "Mực dung dịch dinh dưỡng trong khay",
+          "qty": "3 khay",
+          "sizeCm": "Sâu 4.6 cm"
+        },
+        {
+          "partId": "full-sys",
+          "name": "Hệ thống hoàn chỉnh sẵn sàng chạy",
+          "qty": "1 hệ",
+          "sizeCm": "66.9 × 30.9 × 79.8"
+        }
+      ],
+      "checklist": [
+        "18 cây giống đã đặt ngay ngắn vào 18 rọ trên 3 tầng",
+        "Rễ cây tiếp xúc tốt với dung dịch dinh dưỡng (mực 4.6 cm)",
+        "Cả 3 dàn đèn LED sáng đều và bộ hẹn giờ bơm hoạt động bình thường"
+      ],
+      "dimensions": [
+        {
+          "id": "d6-height",
+          "type": "linear",
+          "label": "Chiều cao hoàn thiện",
+          "valueCm": 79.8,
+          "p1": [
+            366.2,
+            816.0
+          ],
+          "p2": [
+            355.5,
+            112.4
+          ],
+          "offset": [
+            -88,
+            0
+          ],
+          "color": "#fbbf24",
+          "partRef": "full-sys"
+        },
+        {
+          "id": "d6-total-w",
+          "type": "linear",
+          "label": "Bề ngang tổng thể",
+          "valueCm": 66.9,
+          "p1": [
+            359.6,
+            805.5
+          ],
+          "p2": [
+            909.6,
+            895.4
+          ],
+          "offset": [
+            0,
+            56
+          ],
+          "color": "#34d399",
+          "partRef": "full-sys"
+        },
+        {
+          "id": "d6-plant",
+          "type": "callout",
+          "label": "Cây giống 3 tầng (18 rọ)",
+          "valueCm": 4.6,
+          "p1": [
+            531.0,
+            264.9
+          ],
+          "offset": [
+            -115,
+            -35
+          ],
+          "color": "#34d399",
+          "partRef": "plants",
+          "customText": "6 cây/tầng • Tán cao 4.1–5.0 cm"
+        },
+        {
+          "id": "d6-water",
+          "type": "callout",
+          "label": "Mực nước & rễ 4.6 cm",
+          "valueCm": 4.6,
+          "p1": [
+            443.2,
+            546.8
+          ],
+          "offset": [
+            -110,
+            15
+          ],
+          "color": "#38bdf8",
+          "partRef": "nutrient",
+          "customText": "Mực dung dịch & rễ 4.6 cm"
+        },
+        {
+          "id": "d6-timer",
+          "type": "callout",
+          "label": "Bộ hẹn giờ tự động",
+          "valueCm": 14.5,
+          "p1": [
+            869.4,
+            717.3
+          ],
+          "offset": [
+            75,
+            -40
+          ],
+          "color": "#fbbf24",
+          "partRef": "full-sys",
+          "customText": "Bộ hẹn giờ 8.8 × 6.8 cm"
+        }
+      ]
+    }
+  ]
+}
