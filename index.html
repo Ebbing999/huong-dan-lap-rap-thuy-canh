@@ -3,84 +3,232 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hướng Dẫn Lắp Ráp — Mô Hình Thủy Canh 3 Tầng Tưới Tự Động</title>
-  <meta name="description" content="Hướng dẫn lắp ráp từng bước mô hình thủy canh 3 tầng tưới tự động từ file Blender với số đo kỹ thuật trực tiếp trên hình.">
+  <title>Hướng Dẫn Lắp Ráp 3D — Mô Hình Thủy Canh 3 Tầng Tưới Tự Động</title>
+  <meta name="description" content="Hướng dẫn lắp ráp tương tác 3D 17 bước mô hình thủy canh 3 tầng tưới tự động xuất từ Blender với kích thước kỹ thuật cm/mm và danh sách linh kiện BOM.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23041318' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='6' width='18' height='4' rx='1'/%3E%3Crect x='7' y='14' width='18' height='4' rx='1'/%3E%3Crect x='7' y='22' width='18' height='4' rx='1'/%3E%3Cpath d='M10 6v20M22 6v20'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./assets/vendor/three/build/three.module.js",
+      "three/addons/": "./assets/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-badge" aria-hidden="true">3T</div>
-        <div>
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="4" rx="1"/>
+            <rect x="4" y="10" width="16" height="4" rx="1"/>
+            <rect x="4" y="17" width="16" height="4" rx="1"/>
+            <path d="M7 3v18M17 3v18"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
           <h1 id="project-title">Mô Hình Thủy Canh 3 Tầng Tưới Tự Động</h1>
-          <p class="brand-sub">Tài liệu hướng dẫn lắp ráp kỹ thuật • Số đo chiếu chuẩn 3D → 2D từ Blender</p>
+          <p class="brand-sub">Hướng dẫn lắp ráp 3D tương tác • 17 bước chi tiết • 311 chi tiết chuẩn Blender</p>
         </div>
       </div>
 
       <div class="header-actions">
-        <div class="progress-pill" title="Số bước đã đánh dấu hoàn thành">
-          <span class="progress-dot"></span>
-          <span id="progress-text">0/6 bước hoàn thành</span>
+        <div class="progress-pill" title="Tiến độ hoàn thành các bước lắp ráp">
+          <span class="progress-dot" aria-hidden="true"></span>
+          <div class="progress-copy">
+            <span id="progress-text">0/16 bước hoàn thành</span>
+            <div class="progress-track" aria-hidden="true">
+              <div id="progress-bar-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
         </div>
+
+        <div class="unit-switch" role="group" aria-label="Đơn vị kích thước">
+          <button id="unit-cm" class="unit-btn active" type="button" data-unit="cm" aria-pressed="true">cm</button>
+          <button id="unit-mm" class="unit-btn" type="button" data-unit="mm" aria-pressed="false">mm</button>
+        </div>
+
         <button id="btn-open-bom" class="btn btn-secondary" type="button">
-          Danh sách linh kiện (BOM)
+          <svg class="btn-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="M9 12h6M9 16h4"/>
+          </svg>
+          <span>Tổng hợp BOM</span>
         </button>
       </div>
     </div>
 
-    <nav class="step-nav" aria-label="Danh sách bước lắp ráp">
+    <nav class="step-nav" aria-label="Dòng thời gian các bước lắp ráp">
+      <button id="btn-timeline-prev" class="timeline-arrow" type="button" aria-label="Cuộn sang các bước trước">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6"/>
+        </svg>
+      </button>
       <div id="step-pills" class="step-pills"></div>
+      <button id="btn-timeline-next" class="timeline-arrow" type="button" aria-label="Cuộn sang các bước tiếp theo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+      </button>
     </nav>
   </header>
 
   <main class="workspace">
-    <!-- Cột trái: Khung hình Blender + SVG số đo trực tiếp -->
-    <section class="viewer-panel" aria-label="Hình ảnh minh họa và số đo">
+    <!-- Cột trái: Khung nhìn 3D tương tác liên tục -->
+    <section class="viewer-panel" aria-label="Khung quan sát mô hình 3D">
       <div class="viewer-toolbar">
-        <div class="toolbar-left">
-          <span id="step-badge" class="step-badge">Tổng quan</span>
-          <span id="step-meta" class="step-meta">5 phút • Chuẩn bị</span>
-        </div>
-        <div class="toolbar-controls">
-          <button id="btn-toggle-dims" class="btn btn-toggle active" type="button" aria-pressed="true">
-            Số đo trên hình: BẬT
-          </button>
-          <div class="unit-switch" role="group" aria-label="Đơn vị đo">
-            <button id="unit-cm" class="unit-btn active" type="button" data-unit="cm">cm</button>
-            <button id="unit-mm" class="unit-btn" type="button" data-unit="mm">mm</button>
+        <div class="toolbar-row toolbar-row-top">
+          <div class="toolbar-left">
+            <span id="step-badge" class="step-badge">TỔNG QUAN</span>
+            <span id="step-meta" class="step-meta">Đang khởi tạo...</span>
           </div>
-          <button id="btn-zoom" class="btn btn-icon" type="button" title="Phóng to hình">
-            Phóng to
-          </button>
-          <button id="btn-export-png" class="btn btn-primary" type="button" title="Tải ảnh PNG kèm toàn bộ số đo">
-            Tải ảnh có số đo
-          </button>
+
+          <div class="view-mode-group" role="group" aria-label="Chế độ hiển thị 3D">
+            <button type="button" class="mode-btn active" data-view-mode="cumulative" aria-pressed="true">Tích lũy</button>
+            <button type="button" class="mode-btn" data-view-mode="step-only" aria-pressed="false">Chỉ bước này</button>
+            <button type="button" class="mode-btn" data-view-mode="full" aria-pressed="false">Toàn bộ</button>
+          </div>
+        </div>
+
+        <div class="toolbar-row toolbar-row-bottom">
+          <div class="camera-presets-desktop" role="group" aria-label="Góc nhìn nhanh">
+            <button type="button" class="preset-btn active" data-preset="step">Góc bước</button>
+            <button type="button" class="preset-btn" data-preset="overview">Tổng thể</button>
+            <button type="button" class="preset-btn" data-preset="front">Trước</button>
+            <button type="button" class="preset-btn" data-preset="back">Sau</button>
+            <button type="button" class="preset-btn" data-preset="side">Hông</button>
+            <button type="button" class="preset-btn" data-preset="top">Trên</button>
+          </div>
+
+          <div class="camera-preset-mobile">
+            <select id="camera-preset-select" class="preset-select" aria-label="Góc nhìn camera">
+              <option value="step">Góc bước</option>
+              <option value="overview">Tổng thể</option>
+              <option value="front">Mặt trước</option>
+              <option value="back">Mặt sau</option>
+              <option value="side">Mặt hông</option>
+              <option value="top">Từ trên</option>
+            </select>
+          </div>
+
+          <div class="toolbar-actions">
+            <button id="btn-autofocus" class="btn btn-toggle active" type="button" aria-pressed="true" title="Tự động xoay góc nhìn khi chuyển bước">
+              <svg class="btn-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+              </svg>
+              <span class="label-desktop">Tự động hướng góc nhìn</span>
+              <span class="label-mobile">Tự hướng</span>
+            </button>
+
+            <button id="btn-reset-view" class="btn btn-secondary" type="button" aria-label="Đặt lại góc nhìn bước hiện tại" title="Đặt lại góc nhìn của bước">
+              <svg class="btn-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span class="label-desktop">Đặt lại</span>
+            </button>
+
+            <button id="btn-snapshot" class="btn btn-primary" type="button" aria-label="Chụp ảnh 3D và tải PNG" title="Chụp ảnh khung 3D hiện tại thành file PNG">
+              <svg class="btn-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              <span>Chụp ảnh 3D</span>
+            </button>
+          </div>
         </div>
       </div>
 
       <div class="stage-wrapper" id="stage-wrapper">
-        <img id="step-image" class="stage-image" src="" alt="Hình minh họa bước lắp ráp">
-        <svg id="dim-overlay" class="dim-overlay" viewBox="0 0 1280 960" preserveAspectRatio="xMidYMid meet" aria-label="Lớp số đo kỹ thuật"></svg>
+        <canvas id="viewport-canvas" role="img" aria-label="Khung hiển thị mô hình 3D tương tác hệ thống thủy canh 3 tầng"></canvas>
+
+        <!-- HUD nổi khi rê chuột / chạm vào chi tiết 3D -->
+        <div id="hover-hud" class="hover-hud" hidden aria-live="polite">
+          <span class="hover-hud-dot" aria-hidden="true"></span>
+          <div class="hover-hud-copy">
+            <div id="hover-hud-name" class="hover-hud-name"></div>
+            <div id="hover-hud-meta" class="hover-hud-meta"></div>
+          </div>
+        </div>
+
+        <!-- Gợi ý thao tác -->
+        <div class="controls-hint" aria-hidden="true">
+          <span class="hint-desktop">Kéo trái: Xoay 360° • Cuộn: Thu phóng • Kéo phải: Di chuyển • Chạm chi tiết để đối chiếu</span>
+          <span class="hint-mobile">1 ngón: Xoay • 2 ngón: Phóng/Kéo • Chạm chi tiết</span>
+        </div>
+
+        <!-- Overlay đang tải GLB -->
+        <div id="viewer-loading" class="viewer-overlay">
+          <div class="loading-card">
+            <div class="spinner" aria-hidden="true"></div>
+            <p id="loading-text" class="loading-text">Đang tải mô hình 3D... 0%</p>
+            <div class="loading-bar" aria-hidden="true">
+              <div id="loading-bar-fill" class="loading-bar-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner mất WebGL context -->
+        <div id="context-lost-banner" class="context-banner" hidden role="status">
+          <span>Kết nối đồ họa WebGL tạm gián đoạn. Hệ thống đang khôi phục khung 3D...</span>
+        </div>
+
+        <!-- Fallback khi lỗi WebGL hoặc tải GLB -->
+        <div id="viewer-fallback" class="viewer-overlay viewer-fallback" hidden role="alert">
+          <div class="fallback-card">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 8v4M12 16h.01"/>
+            </svg>
+            <h3 id="fallback-title">Không thể khởi tạo khung 3D</h3>
+            <p id="fallback-message">Trình duyệt chưa hỗ trợ WebGL hoặc không tải được mô hình 3D.</p>
+            <button id="btn-retry-load" class="btn btn-primary" type="button">Thử tải lại 3D</button>
+          </div>
+        </div>
       </div>
 
-      <div class="dim-legend" id="dim-legend" aria-label="Danh sách số đo của bước"></div>
+      <div class="dim-legend" id="dim-legend" aria-label="Thông số kích thước trọng tâm của bước"></div>
 
       <div class="viewer-footer">
-        <button id="btn-prev" class="btn btn-secondary" type="button">← Bước trước</button>
-        <div class="keyboard-hint">Mẹo: Dùng phím <kbd>←</kbd> <kbd>→</kbd> để chuyển bước, rê chuột vào số đo hoặc linh kiện để đối chiếu vị trí</div>
-        <button id="btn-next" class="btn btn-primary" type="button">Bước tiếp theo →</button>
+        <button id="btn-prev" class="btn btn-secondary" type="button">
+          <svg class="btn-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          <span>Bước trước</span>
+        </button>
+
+        <div class="keyboard-hint">Dùng phím <kbd>←</kbd> <kbd>→</kbd> chuyển bước • Rê chuột vào BOM để làm nổi bật 3D</div>
+
+        <button id="btn-next" class="btn btn-primary" type="button">
+          <span>Bước tiếp theo</span>
+          <svg class="btn-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"/>
+          </svg>
+        </button>
       </div>
     </section>
 
-    <!-- Cột phải: Hướng dẫn chi tiết, BOM bước, Checklist -->
+    <!-- Cột phải: Hướng dẫn chi tiết, Dụng cụ, BOM bước, Lưu ý & Checklist -->
     <aside class="guide-panel">
       <div class="guide-card">
+        <div class="guide-header-tags">
+          <span id="step-phase" class="phase-pill">Tổng quan</span>
+          <span id="step-part-count" class="count-pill">311 chi tiết</span>
+        </div>
+
         <h2 id="step-title" class="guide-title">Đang tải dữ liệu...</h2>
         <p id="step-subtitle" class="guide-subtitle"></p>
+
+        <div id="tools-section" class="section-block" hidden>
+          <h3>Dụng cụ & vật tư chuẩn bị</h3>
+          <div id="tools-list" class="tools-chips"></div>
+        </div>
 
         <div class="section-block">
           <h3>Thao tác lắp ráp</h3>
@@ -88,7 +236,10 @@
         </div>
 
         <div class="section-block">
-          <h3>Linh kiện & kích thước dùng trong bước này</h3>
+          <div class="section-head-row">
+            <h3>Linh kiện & kích thước trong bước</h3>
+            <span class="bom-hint">Rê hoặc chạm để định vị 3D</span>
+          </div>
           <div class="table-wrap">
             <table class="bom-table">
               <thead>
@@ -126,9 +277,14 @@
       <div class="modal-header">
         <div>
           <h2 id="bom-modal-title">Bảng tổng hợp linh kiện toàn hệ thống</h2>
-          <p class="modal-sub">Tổng hợp từ mô hình Blender <code>mo_hinh_thuy_canh_3_tang_tuoi_tu_dong.blend</code></p>
+          <p class="modal-sub">Đối chiếu trực tiếp từ mô hình Blender <code>mo_hinh_thuy_canh_3_tang_tuoi_tu_dong.blend</code></p>
         </div>
-        <button class="btn btn-icon" type="button" data-close-modal="bom-modal">Đóng ✕</button>
+        <button id="btn-close-bom" class="btn btn-secondary btn-close-modal" type="button" data-close-modal="bom-modal" aria-label="Đóng bảng tổng hợp BOM">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+          <span>Đóng</span>
+        </button>
       </div>
       <div class="modal-body">
         <div id="summary-specs" class="specs-grid"></div>
@@ -137,6 +293,7 @@
             <thead>
               <tr>
                 <th>Bước</th>
+                <th>Nhóm</th>
                 <th>Tên linh kiện</th>
                 <th>Số lượng</th>
                 <th>Kích thước (<span class="unit-label">cm</span>)</th>
@@ -149,21 +306,6 @@
     </div>
   </div>
 
-  <!-- Modal Phóng to hình -->
-  <div id="zoom-modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
-    <div class="modal-backdrop" data-close-modal="zoom-modal"></div>
-    <div class="modal-dialog modal-zoom-dialog">
-      <div class="modal-header">
-        <h2 id="zoom-modal-title">Xem chi tiết</h2>
-        <button class="btn btn-icon" type="button" data-close-modal="zoom-modal">Đóng ✕</button>
-      </div>
-      <div class="zoom-stage" id="zoom-stage">
-        <img id="zoom-image" class="stage-image" src="" alt="Ảnh phóng to">
-        <svg id="zoom-overlay" class="dim-overlay" viewBox="0 0 1280 960" preserveAspectRatio="xMidYMid meet"></svg>
-      </div>
-    </div>
-  </div>
-
-  <script src="./app.js"></script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
