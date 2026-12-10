@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hướng Dẫn Lắp Ráp — Mô Hình Thủy Canh 3 Tầng Tưới Tự Động</title>
+  <meta name="description" content="Hướng dẫn lắp ráp từng bước mô hình thủy canh 3 tầng tưới tự động từ file Blender với số đo kỹ thuật trực tiếp trên hình.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">3T</div>
+        <div>
+          <h1 id="project-title">Mô Hình Thủy Canh 3 Tầng Tưới Tự Động</h1>
+          <p class="brand-sub">Tài liệu hướng dẫn lắp ráp kỹ thuật • Số đo chiếu chuẩn 3D → 2D từ Blender</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="progress-pill" title="Số bước đã đánh dấu hoàn thành">
+          <span class="progress-dot"></span>
+          <span id="progress-text">0/6 bước hoàn thành</span>
+        </div>
+        <button id="btn-open-bom" class="btn btn-secondary" type="button">
+          Danh sách linh kiện (BOM)
+        </button>
+      </div>
+    </div>
+
+    <nav class="step-nav" aria-label="Danh sách bước lắp ráp">
+      <div id="step-pills" class="step-pills"></div>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <!-- Cột trái: Khung hình Blender + SVG số đo trực tiếp -->
+    <section class="viewer-panel" aria-label="Hình ảnh minh họa và số đo">
+      <div class="viewer-toolbar">
+        <div class="toolbar-left">
+          <span id="step-badge" class="step-badge">Tổng quan</span>
+          <span id="step-meta" class="step-meta">5 phút • Chuẩn bị</span>
+        </div>
+        <div class="toolbar-controls">
+          <button id="btn-toggle-dims" class="btn btn-toggle active" type="button" aria-pressed="true">
+            Số đo trên hình: BẬT
+          </button>
+          <div class="unit-switch" role="group" aria-label="Đơn vị đo">
+            <button id="unit-cm" class="unit-btn active" type="button" data-unit="cm">cm</button>
+            <button id="unit-mm" class="unit-btn" type="button" data-unit="mm">mm</button>
+          </div>
+          <button id="btn-zoom" class="btn btn-icon" type="button" title="Phóng to hình">
+            Phóng to
+          </button>
+          <button id="btn-export-png" class="btn btn-primary" type="button" title="Tải ảnh PNG kèm toàn bộ số đo">
+            Tải ảnh có số đo
+          </button>
+        </div>
+      </div>
+
+      <div class="stage-wrapper" id="stage-wrapper">
+        <img id="step-image" class="stage-image" src="" alt="Hình minh họa bước lắp ráp">
+        <svg id="dim-overlay" class="dim-overlay" viewBox="0 0 1280 960" preserveAspectRatio="xMidYMid meet" aria-label="Lớp số đo kỹ thuật"></svg>
+      </div>
+
+      <div class="dim-legend" id="dim-legend" aria-label="Danh sách số đo của bước"></div>
+
+      <div class="viewer-footer">
+        <button id="btn-prev" class="btn btn-secondary" type="button">← Bước trước</button>
+        <div class="keyboard-hint">Mẹo: Dùng phím <kbd>←</kbd> <kbd>→</kbd> để chuyển bước, rê chuột vào số đo hoặc linh kiện để đối chiếu vị trí</div>
+        <button id="btn-next" class="btn btn-primary" type="button">Bước tiếp theo →</button>
+      </div>
+    </section>
+
+    <!-- Cột phải: Hướng dẫn chi tiết, BOM bước, Checklist -->
+    <aside class="guide-panel">
+      <div class="guide-card">
+        <h2 id="step-title" class="guide-title">Đang tải dữ liệu...</h2>
+        <p id="step-subtitle" class="guide-subtitle"></p>
+
+        <div class="section-block">
+          <h3>Thao tác lắp ráp</h3>
+          <ol id="instructions-list" class="instructions-list"></ol>
+        </div>
+
+        <div class="section-block">
+          <h3>Linh kiện & kích thước dùng trong bước này</h3>
+          <div class="table-wrap">
+            <table class="bom-table">
+              <thead>
+                <tr>
+                  <th>Linh kiện</th>
+                  <th>SL</th>
+                  <th>Kích thước (<span class="unit-label">cm</span>)</th>
+                </tr>
+              </thead>
+              <tbody id="step-bom-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3>Lưu ý kỹ thuật</h3>
+          <ul id="tips-list" class="tips-list"></ul>
+        </div>
+
+        <div class="section-block checklist-block">
+          <div class="checklist-header">
+            <h3>Kiểm tra trước khi qua bước</h3>
+            <button id="btn-mark-step" class="btn btn-complete" type="button">Đánh dấu xong bước này</button>
+          </div>
+          <ul id="checklist-items" class="checklist-items"></ul>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal Tổng hợp linh kiện (Full BOM) -->
+  <div id="bom-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="bom-modal-title">
+    <div class="modal-backdrop" data-close-modal="bom-modal"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="bom-modal-title">Bảng tổng hợp linh kiện toàn hệ thống</h2>
+          <p class="modal-sub">Tổng hợp từ mô hình Blender <code>mo_hinh_thuy_canh_3_tang_tuoi_tu_dong.blend</code></p>
+        </div>
+        <button class="btn btn-icon" type="button" data-close-modal="bom-modal">Đóng ✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="summary-specs" class="specs-grid"></div>
+        <div class="table-wrap">
+          <table class="bom-table full-bom">
+            <thead>
+              <tr>
+                <th>Bước</th>
+                <th>Tên linh kiện</th>
+                <th>Số lượng</th>
+                <th>Kích thước (<span class="unit-label">cm</span>)</th>
+              </tr>
+            </thead>
+            <tbody id="full-bom-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Phóng to hình -->
+  <div id="zoom-modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="modal-backdrop" data-close-modal="zoom-modal"></div>
+    <div class="modal-dialog modal-zoom-dialog">
+      <div class="modal-header">
+        <h2 id="zoom-modal-title">Xem chi tiết</h2>
+        <button class="btn btn-icon" type="button" data-close-modal="zoom-modal">Đóng ✕</button>
+      </div>
+      <div class="zoom-stage" id="zoom-stage">
+        <img id="zoom-image" class="stage-image" src="" alt="Ảnh phóng to">
+        <svg id="zoom-overlay" class="dim-overlay" viewBox="0 0 1280 960" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
