@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hướng Dẫn Lắp Ráp 3D — Mô Hình Thủy Canh 3 Tầng Tưới Tự Động</title>
-  <meta name="description" content="Hướng dẫn lắp ráp tương tác 3D 17 bước mô hình thủy canh 3 tầng tưới tự động xuất từ Blender với kích thước kỹ thuật cm/mm và danh sách linh kiện BOM.">
+  <title>Hướng Dẫn Lắp Ráp &amp; Nguyên Lý 3D — Thủy Canh 3 Tầng Tưới Tự Động</title>
+  <meta name="description" content="Hướng dẫn lắp ráp tương tác 3D 20 bước (364 chi tiết gồm miếng đệm thấm hút, gioăng EPDM, lưới chắn rễ, adapter 12V), mô phỏng dòng chảy tuần hoàn zíc-zắc 4.6 cm và bảng vật tư DIY phương án 1A.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23041318' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='6' width='18' height='4' rx='1'/%3E%3Crect x='7' y='14' width='18' height='4' rx='1'/%3E%3Crect x='7' y='22' width='18' height='4' rx='1'/%3E%3Cpath d='M10 6v20M22 6v20'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,7 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-badge" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="3" width="16" height="4" rx="1"/>
             <rect x="4" y="10" width="16" height="4" rx="1"/>
             <rect x="4" y="17" width="16" height="4" rx="1"/>
@@ -33,7 +33,7 @@
         </div>
         <div class="brand-copy">
           <h1 id="project-title">Mô Hình Thủy Canh 3 Tầng Tưới Tự Động</h1>
-          <p class="brand-sub">Hướng dẫn lắp ráp 3D tương tác • 17 bước chi tiết • 311 chi tiết chuẩn Blender</p>
+          <p class="brand-sub">20 bước lắp ráp 3D • 364 chi tiết thực tế • Mô phỏng tràn zíc-zắc 4.6 cm &amp; đệm thấm hút</p>
         </div>
       </div>
 
@@ -41,7 +41,7 @@
         <div class="progress-pill" title="Tiến độ hoàn thành các bước lắp ráp">
           <span class="progress-dot" aria-hidden="true"></span>
           <div class="progress-copy">
-            <span id="progress-text">0/16 bước hoàn thành</span>
+            <span id="progress-text">0/19 bước xong</span>
             <div class="progress-track" aria-hidden="true">
               <div id="progress-bar-fill" class="progress-fill" style="width: 0%"></div>
             </div>
@@ -52,19 +52,37 @@
           <button id="unit-cm" class="unit-btn active" type="button" data-unit="cm" aria-pressed="true">cm</button>
           <button id="unit-mm" class="unit-btn" type="button" data-unit="mm" aria-pressed="false">mm</button>
         </div>
+      </div>
+    </div>
 
-        <button id="btn-open-bom" class="btn btn-secondary" type="button">
-          <svg class="btn-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <!-- Primary 3-Tab Workspace Switcher -->
+    <div class="workspace-tabs-bar">
+      <div class="workspace-tabs" role="tablist" aria-label="Chế độ xem hướng dẫn">
+        <button id="tab-assembly" class="ws-tab active" type="button" role="tab" aria-selected="true" data-tab="assembly">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>
+          </svg>
+          <span>Lắp ráp 3D (20 bước)</span>
+        </button>
+        <button id="tab-howitworks" class="ws-tab" type="button" role="tab" aria-selected="false" data-tab="howitworks">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+          <span>Nguyên lý &amp; Dòng chảy</span>
+        </button>
+        <button id="tab-bom" class="ws-tab" type="button" role="tab" aria-selected="false" data-tab="bom">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
             <rect x="9" y="3" width="6" height="4" rx="1"/>
             <path d="M9 12h6M9 16h4"/>
           </svg>
-          <span>Tổng hợp BOM</span>
+          <span>Vật tư &amp; Chi phí DIY</span>
         </button>
       </div>
     </div>
 
-    <nav class="step-nav" aria-label="Dòng thời gian các bước lắp ráp">
+    <!-- Step Timeline Navigation (shown in Assembly tab) -->
+    <nav id="step-nav" class="step-nav" aria-label="Dòng thời gian các bước lắp ráp">
       <button id="btn-timeline-prev" class="timeline-arrow" type="button" aria-label="Cuộn sang các bước trước">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="m15 18-6-6 6-6"/>
@@ -79,8 +97,9 @@
     </nav>
   </header>
 
-  <main class="workspace">
-    <!-- Cột trái: Khung nhìn 3D tương tác liên tục -->
+  <!-- Main Shared 3D Workspace (Assembly + How It Works) -->
+  <main id="main-workspace" class="workspace">
+    <!-- Left Column: Continuous Interactive 3D Viewport -->
     <section class="viewer-panel" aria-label="Khung quan sát mô hình 3D">
       <div class="viewer-toolbar">
         <div class="toolbar-row toolbar-row-top">
@@ -89,7 +108,7 @@
             <span id="step-meta" class="step-meta">Đang khởi tạo...</span>
           </div>
 
-          <div class="view-mode-group" role="group" aria-label="Chế độ hiển thị 3D">
+          <div class="view-mode-group" id="view-mode-group" role="group" aria-label="Chế độ hiển thị 3D">
             <button type="button" class="mode-btn active" data-view-mode="cumulative" aria-pressed="true">Tích lũy</button>
             <button type="button" class="mode-btn" data-view-mode="step-only" aria-pressed="false">Chỉ bước này</button>
             <button type="button" class="mode-btn" data-view-mode="full" aria-pressed="false">Toàn bộ</button>
@@ -118,28 +137,41 @@
           </div>
 
           <div class="toolbar-actions">
-            <button id="btn-autofocus" class="btn btn-toggle active" type="button" aria-pressed="true" title="Tự động xoay góc nhìn khi chuyển bước">
-              <svg class="btn-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+            <button id="btn-xray" class="btn btn-toggle-cyan" type="button" aria-pressed="false" title="Làm trong suốt khay nhựa, nắp và vách mica để nhìn vào bên trong">
+              <svg class="btn-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
               </svg>
-              <span class="label-desktop">Tự động hướng góc nhìn</span>
-              <span class="label-mobile">Tự hướng</span>
+              <span class="label-desktop">X-Ray khay</span>
+              <span class="label-mobile">X-Ray</span>
             </button>
 
-            <button id="btn-reset-view" class="btn btn-secondary" type="button" aria-label="Đặt lại góc nhìn bước hiện tại" title="Đặt lại góc nhìn của bước">
-              <svg class="btn-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-                <path d="M3 3v5h5"/>
+            <button id="btn-flow" class="btn btn-toggle-emerald" type="button" aria-pressed="false" title="Bật/tắt mô phỏng dòng nước tuần hoàn zíc-zắc 3D &amp; mao dẫn trên bấc thấm">
+              <svg class="btn-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
               </svg>
-              <span class="label-desktop">Đặt lại</span>
+              <span class="label-desktop">Dòng nước 3D</span>
+              <span class="label-mobile">Nước 3D</span>
+            </button>
+
+            <button id="btn-autofocus" class="btn btn-toggle active" type="button" aria-pressed="true" title="Tự động xoay góc nhìn khi chuyển bước">
+              <svg class="btn-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+              </svg>
+              <span class="label-desktop">Tự hướng</span>
+            </button>
+
+            <button id="btn-reset-view" class="btn btn-secondary" type="button" aria-label="Đặt lại góc nhìn" title="Đặt lại góc nhìn hiện tại">
+              <svg class="btn-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+              </svg>
             </button>
 
             <button id="btn-snapshot" class="btn btn-primary" type="button" aria-label="Chụp ảnh 3D và tải PNG" title="Chụp ảnh khung 3D hiện tại thành file PNG">
-              <svg class="btn-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="btn-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
                 <circle cx="12" cy="13" r="4"/>
               </svg>
-              <span>Chụp ảnh 3D</span>
+              <span class="label-desktop">Chụp PNG</span>
             </button>
           </div>
         </div>
@@ -148,7 +180,7 @@
       <div class="stage-wrapper" id="stage-wrapper">
         <canvas id="viewport-canvas" role="img" aria-label="Khung hiển thị mô hình 3D tương tác hệ thống thủy canh 3 tầng"></canvas>
 
-        <!-- HUD nổi khi rê chuột / chạm vào chi tiết 3D -->
+        <!-- Hover HUD -->
         <div id="hover-hud" class="hover-hud" hidden aria-live="polite">
           <span class="hover-hud-dot" aria-hidden="true"></span>
           <div class="hover-hud-copy">
@@ -157,13 +189,21 @@
           </div>
         </div>
 
-        <!-- Gợi ý thao tác -->
+        <!-- Color Legend Overlay when Flow Simulation is active -->
+        <div id="flow-legend" class="flow-legend" hidden>
+          <span class="fl-item"><i style="background:#38bdf8"></i>Bơm đẩy / Ống hồi</span>
+          <span class="fl-item"><i style="background:#10b981"></i>Chảy ngang trong khay</span>
+          <span class="fl-item"><i style="background:#fbbf24"></i>Tràn trọng lực 23.6 cm</span>
+          <span class="fl-item"><i style="background:#7dd3fc"></i>Mao dẫn bấc thấm</span>
+        </div>
+
+        <!-- Controls Hint -->
         <div class="controls-hint" aria-hidden="true">
-          <span class="hint-desktop">Kéo trái: Xoay 360° • Cuộn: Thu phóng • Kéo phải: Di chuyển • Chạm chi tiết để đối chiếu</span>
+          <span class="hint-desktop">Kéo trái: Xoay 360° • Cuộn: Thu phóng • Kéo phải: Di chuyển • Chạm chi tiết xem kích thước</span>
           <span class="hint-mobile">1 ngón: Xoay • 2 ngón: Phóng/Kéo • Chạm chi tiết</span>
         </div>
 
-        <!-- Overlay đang tải GLB -->
+        <!-- Loading Overlay -->
         <div id="viewer-loading" class="viewer-overlay">
           <div class="loading-card">
             <div class="spinner" aria-hidden="true"></div>
@@ -174,17 +214,16 @@
           </div>
         </div>
 
-        <!-- Banner mất WebGL context -->
+        <!-- WebGL Context Lost Banner -->
         <div id="context-lost-banner" class="context-banner" hidden role="status">
           <span>Kết nối đồ họa WebGL tạm gián đoạn. Hệ thống đang khôi phục khung 3D...</span>
         </div>
 
-        <!-- Fallback khi lỗi WebGL hoặc tải GLB -->
+        <!-- Fallback -->
         <div id="viewer-fallback" class="viewer-overlay viewer-fallback" hidden role="alert">
           <div class="fallback-card">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M12 8v4M12 16h.01"/>
+              <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
             </svg>
             <h3 id="fallback-title">Không thể khởi tạo khung 3D</h3>
             <p id="fallback-message">Trình duyệt chưa hỗ trợ WebGL hoặc không tải được mô hình 3D.</p>
@@ -193,9 +232,36 @@
         </div>
       </div>
 
+      <!-- Flow Control Bar (shown in How It Works tab or when Flow 3D is active) -->
+      <div id="sim-control-bar" class="sim-control-bar" hidden>
+        <div class="sim-row">
+          <div class="sim-toggle-group" role="group" aria-label="Trạng thái bơm 12V">
+            <button id="btn-pump-on" class="sim-pill active" type="button" aria-pressed="true">
+              <span class="status-dot on"></span> Bơm 12V: BẬT
+            </button>
+            <button id="btn-pump-off" class="sim-pill" type="button" aria-pressed="false">
+              <span class="status-dot off"></span> Bơm 12V: TẮT (Nghỉ / Cúp điện)
+            </button>
+          </div>
+
+          <label class="valve-slider-wrap">
+            <span>Van tiết lưu: <strong id="valve-pct-val">70%</strong></span>
+            <input id="valve-slider" type="range" min="30" max="100" step="5" value="70" aria-label="Điều chỉnh lưu lượng van tiết lưu">
+          </label>
+        </div>
+
+        <div class="sim-focus-row">
+          <span class="sim-focus-label">Soi cận cảnh 3D:</span>
+          <button type="button" class="focus-chip" data-focus-cam="zigzag">Toàn luồng Zíc-Zắc</button>
+          <button type="button" class="focus-chip" data-focus-cam="weir">Lỗ tràn 4.6 cm &amp; lưới lọc</button>
+          <button type="button" class="focus-chip" data-focus-cam="wick">Rọ &amp; đệm thấm hút</button>
+          <button type="button" class="focus-chip" data-focus-cam="antisiphon">Vòi chống xi-phông</button>
+        </div>
+      </div>
+
       <div class="dim-legend" id="dim-legend" aria-label="Thông số kích thước trọng tâm của bước"></div>
 
-      <div class="viewer-footer">
+      <div class="viewer-footer" id="viewer-footer">
         <button id="btn-prev" class="btn btn-secondary" type="button">
           <svg class="btn-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6"/>
@@ -203,7 +269,7 @@
           <span>Bước trước</span>
         </button>
 
-        <div class="keyboard-hint">Dùng phím <kbd>←</kbd> <kbd>→</kbd> chuyển bước • Rê chuột vào BOM để làm nổi bật 3D</div>
+        <div class="keyboard-hint">Phím <kbd>←</kbd> <kbd>→</kbd> chuyển bước • Rê chuột vào BOM để làm nổi bật 3D</div>
 
         <button id="btn-next" class="btn btn-primary" type="button">
           <span>Bước tiếp theo</span>
@@ -214,19 +280,19 @@
       </div>
     </section>
 
-    <!-- Cột phải: Hướng dẫn chi tiết, Dụng cụ, BOM bước, Lưu ý & Checklist -->
-    <aside class="guide-panel">
+    <!-- Right Column (Tab 1): Assembly Guide Panel -->
+    <aside id="guide-panel" class="guide-panel">
       <div class="guide-card">
         <div class="guide-header-tags">
           <span id="step-phase" class="phase-pill">Tổng quan</span>
-          <span id="step-part-count" class="count-pill">311 chi tiết</span>
+          <span id="step-part-count" class="count-pill">364 chi tiết</span>
         </div>
 
         <h2 id="step-title" class="guide-title">Đang tải dữ liệu...</h2>
         <p id="step-subtitle" class="guide-subtitle"></p>
 
         <div id="tools-section" class="section-block" hidden>
-          <h3>Dụng cụ & vật tư chuẩn bị</h3>
+          <h3>Dụng cụ &amp; vật tư chuẩn bị</h3>
           <div id="tools-list" class="tools-chips"></div>
         </div>
 
@@ -237,7 +303,7 @@
 
         <div class="section-block">
           <div class="section-head-row">
-            <h3>Linh kiện & kích thước trong bước</h3>
+            <h3>Linh kiện &amp; kích thước trong bước</h3>
             <span class="bom-hint">Rê hoặc chạm để định vị 3D</span>
           </div>
           <div class="table-wrap">
@@ -268,26 +334,359 @@
         </div>
       </div>
     </aside>
+
+    <!-- Right Column (Tab 2): Interactive Hydraulic Principle & Diagrams -->
+    <aside id="howitworks-panel" class="guide-panel" hidden>
+      <div class="guide-card principle-stack">
+        <div class="callout-banner">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+          </svg>
+          <div>
+            <strong>Giải đáp trực tiếp: Nước đi qua khay làm sao chảy xuống khay kế tiếp?</strong>
+            <p>Lỗ thoát <code>Bulkhead</code> KHÔNG nằm sát đáy khay mà đặt <strong>cao đúng <span class="dyn-val" data-cm="4.6">4.6 cm</span></strong> tính từ đáy. Khi bơm đẩy nước vượt ngưỡng này, nước mới tràn theo trọng lực qua ống <code>23.6 cm</code> xuống tầng dưới theo đường <strong>Zíc-Zắc Trái ⇄ Phải</strong>. Khi tắt bơm, mỗi khay tự giữ lại đúng <span class="dyn-val" data-cm="4.6">4.6 cm</span> nước!</p>
+          </div>
+        </div>
+
+        <!-- Diagram 1: Zig-Zag Gravity Overflow Cross-Section -->
+        <div class="diagram-card">
+          <div class="diagram-head">
+            <div>
+              <h3>1. Mặt cắt dòng chảy Zíc-Zắc 3 tầng</h3>
+              <p id="diagram-flow-status" class="diagram-sub">Trạng thái: Bơm 12V ĐANG BẬT — Nước tuần hoàn liên tục qua 3 khay</p>
+            </div>
+            <div class="segmented" role="group" aria-label="Kiểu lắp lỗ tràn">
+              <button type="button" class="seg-btn active" data-overflow-type="bulkhead" aria-pressed="true">Bulkhead thành bên</button>
+              <button type="button" class="seg-btn" data-overflow-type="standpipe" aria-pressed="false">Ống đứng đáy (DIY)</button>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="svg-zigzag" viewBox="0 0 640 430" width="100%" role="img" aria-label="Sơ đồ mặt cắt nguyên lý nước tràn zíc-zắc qua 3 tầng khay thủy canh">
+              <defs>
+                <marker id="arrowCyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+                </marker>
+                <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+                </marker>
+                <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+                </marker>
+              </defs>
+
+              <!-- Background grid -->
+              <rect width="640" height="430" rx="10" fill="#09111b"/>
+
+              <!-- Tier 3 Tray -->
+              <g transform="translate(80, 42)">
+                <text x="0" y="-12" fill="#e2e8f0" font-size="13" font-weight="700">TẦNG 3 (Trên cùng) — Nước vào TRÁI → Tràn PHẢI</text>
+                <rect x="0" y="0" width="320" height="72" rx="4" fill="#142030" stroke="#475569" stroke-width="2"/>
+                <!-- Water layer 4.6 cm (46px) -->
+                <rect x="2" y="26" width="316" height="44" fill="rgba(56,189,248,0.28)"/>
+                <line x1="2" y1="26" x2="318" y2="26" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 3"/>
+                <text x="160" y="18" text-anchor="middle" fill="#cbd5e1" font-size="11">Khoảng thở oxy: 2.6 cm</text>
+                <text x="160" y="53" text-anchor="middle" fill="#bae6fd" font-size="12" font-weight="700">Mực nước giữ lại: 4.6 cm</text>
+                <!-- Anti-siphon inlet nozzle (2.5 cm above water) -->
+                <rect x="14" y="-8" width="12" height="16" rx="2" fill="#38bdf8"/>
+                <text x="34" y="10" fill="#f43f5e" font-size="10.5" font-weight="700">Khe hở 2.5 cm (chống xi-phông)</text>
+                <!-- Animated drip from nozzle -->
+                <line class="flow-anim supply-line" x1="20" y1="8" x2="20" y2="26" stroke="#38bdf8" stroke-width="3" stroke-dasharray="4 4"/>
+                <!-- Cross flow Left -> Right -->
+                <line class="flow-anim tray-line" x1="34" y1="48" x2="294" y2="48" stroke="#10b981" stroke-width="2.6" stroke-dasharray="8 6" marker-end="url(#arrowGreen)"/>
+                <!-- Mode A: Side Bulkhead -->
+                <g class="ov-bulkhead">
+                  <rect x="305" y="20" width="18" height="14" rx="2" fill="#06b6d4"/>
+                  <rect x="294" y="18" width="11" height="18" rx="2" fill="#0891b2" stroke="#bae6fd" stroke-width="1"/>
+                  <text x="275" y="24" text-anchor="end" fill="#67e8f9" font-size="10">Lưới chắn rễ</text>
+                </g>
+                <!-- Mode B: Bottom Standpipe -->
+                <g class="ov-standpipe" style="display:none">
+                  <rect x="292" y="26" width="12" height="52" rx="1" fill="#06b6d4" stroke="#bae6fd" stroke-width="1"/>
+                  <line x1="286" y1="26" x2="310" y2="26" stroke="#fbbf24" stroke-width="2"/>
+                  <text x="284" y="40" text-anchor="end" fill="#fde68a" font-size="10">Ống đứng 4.6 cm</text>
+                </g>
+              </g>
+
+              <!-- Overflow Pipe T3 -> T2 (Right side) -->
+              <path class="ov-bulkhead flow-anim overflow-line" d="M 403 69 L 424 69 L 424 176 L 386 176 L 386 196" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="7 5" marker-end="url(#arrowAmber)"/>
+              <path class="ov-standpipe flow-anim overflow-line" style="display:none" d="M 378 120 L 378 196" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="7 5" marker-end="url(#arrowAmber)"/>
+              <text x="434" y="130" fill="#fde68a" font-size="11" font-weight="600">Ống tràn</text>
+              <text x="434" y="145" fill="#fde68a" font-size="11">23.6 cm</text>
+
+              <!-- Tier 2 Tray -->
+              <g transform="translate(80, 174)">
+                <text x="0" y="-12" fill="#e2e8f0" font-size="13" font-weight="700">TẦNG 2 (Giữa) — Nước vào PHẢI → Tràn TRÁI</text>
+                <rect x="0" y="0" width="320" height="72" rx="4" fill="#142030" stroke="#475569" stroke-width="2"/>
+                <rect x="2" y="26" width="316" height="44" fill="rgba(56,189,248,0.28)"/>
+                <line x1="2" y1="26" x2="318" y2="26" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 3"/>
+                <text x="160" y="53" text-anchor="middle" fill="#bae6fd" font-size="12" font-weight="700">Mực nước giữ lại: 4.6 cm</text>
+                <!-- Cross flow Right -> Left -->
+                <line class="flow-anim tray-line" x1="286" y1="48" x2="26" y2="48" stroke="#10b981" stroke-width="2.6" stroke-dasharray="8 6" marker-end="url(#arrowGreen)"/>
+                <g class="ov-bulkhead">
+                  <rect x="-3" y="20" width="18" height="14" rx="2" fill="#06b6d4"/>
+                  <rect x="15" y="18" width="11" height="18" rx="2" fill="#0891b2" stroke="#bae6fd" stroke-width="1"/>
+                </g>
+                <g class="ov-standpipe" style="display:none">
+                  <rect x="16" y="26" width="12" height="52" rx="1" fill="#06b6d4" stroke="#bae6fd" stroke-width="1"/>
+                  <line x1="10" y1="26" x2="34" y2="26" stroke="#fbbf24" stroke-width="2"/>
+                </g>
+              </g>
+
+              <!-- Overflow Pipe T2 -> T1 (Left side) -->
+              <path class="ov-bulkhead flow-anim overflow-line" d="M 77 201 L 52 201 L 52 308 L 94 308 L 94 328" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="7 5" marker-end="url(#arrowAmber)"/>
+              <path class="ov-standpipe flow-anim overflow-line" style="display:none" d="M 102 252 L 102 328" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="7 5" marker-end="url(#arrowAmber)"/>
+              <text x="12" y="264" fill="#fde68a" font-size="11" font-weight="600">23.6</text>
+              <text x="12" y="278" fill="#fde68a" font-size="11">cm</text>
+
+              <!-- Tier 1 Tray -->
+              <g transform="translate(80, 306)">
+                <text x="0" y="-12" fill="#e2e8f0" font-size="13" font-weight="700">TẦNG 1 (Dưới) — Vào TRÁI → Hồi dốc về BÌNH CHỨA</text>
+                <rect x="0" y="0" width="320" height="72" rx="4" fill="#142030" stroke="#475569" stroke-width="2"/>
+                <rect x="2" y="26" width="316" height="44" fill="rgba(56,189,248,0.28)"/>
+                <line x1="2" y1="26" x2="318" y2="26" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 3"/>
+                <text x="160" y="53" text-anchor="middle" fill="#bae6fd" font-size="12" font-weight="700">Mực nước giữ lại: 4.6 cm</text>
+                <line class="flow-anim tray-line" x1="34" y1="48" x2="294" y2="48" stroke="#10b981" stroke-width="2.6" stroke-dasharray="8 6" marker-end="url(#arrowGreen)"/>
+                <g class="ov-bulkhead">
+                  <rect x="305" y="20" width="18" height="14" rx="2" fill="#06b6d4"/>
+                  <rect x="294" y="18" width="11" height="18" rx="2" fill="#0891b2" stroke="#bae6fd" stroke-width="1"/>
+                </g>
+                <g class="ov-standpipe" style="display:none">
+                  <rect x="292" y="26" width="12" height="52" rx="1" fill="#06b6d4" stroke="#bae6fd" stroke-width="1"/>
+                  <line x1="286" y1="26" x2="310" y2="26" stroke="#fbbf24" stroke-width="2"/>
+                </g>
+              </g>
+
+              <!-- Sloped Return Pipe T1 -> Reservoir -->
+              <path class="flow-anim return-line" d="M 403 333 L 492 350" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="7 5" marker-end="url(#arrowCyan)"/>
+              <text x="415" y="326" fill="#7dd3fc" font-size="10.5" font-weight="600">Ống hồi dốc 10.8 cm</text>
+
+              <!-- Reservoir Tank -->
+              <g transform="translate(490, 318)">
+                <rect x="0" y="0" width="120" height="72" rx="4" fill="#142030" stroke="#38bdf8" stroke-width="2"/>
+                <rect x="2" y="30" width="116" height="40" fill="rgba(16,185,129,0.28)"/>
+                <line x1="2" y1="30" x2="118" y2="30" stroke="#10b981" stroke-width="1.5"/>
+                <text x="60" y="-8" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">BÌNH CHỨA</text>
+                <text x="60" y="22" text-anchor="middle" fill="#94a3b8" font-size="10">Mực chuẩn 4.2 cm</text>
+                <!-- Pump box -->
+                <rect x="44" y="42" width="38" height="26" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
+                <text x="63" y="59" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="700">BƠM 12V</text>
+              </g>
+
+              <!-- Main Supply Pipe Up to Tier 3 -->
+              <path class="flow-anim supply-line" d="M 553 360 L 553 20 L 100 20 L 100 34" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="8 6" marker-end="url(#arrowCyan)"/>
+              <rect x="526" y="196" width="54" height="28" rx="5" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+              <text x="553" y="209" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="700">VAN CHỈNH</text>
+              <text x="553" y="220" text-anchor="middle" fill="#cbd5e1" font-size="9">~70%</text>
+
+              <!-- Status Pill inside SVG -->
+              <rect x="14" y="394" width="612" height="26" rx="6" fill="#0f172a" stroke="#1e293b"/>
+              <text id="svg-pump-note" x="320" y="411" text-anchor="middle" fill="#6ee7b7" font-size="11.5" font-weight="600">Khi bơm BẬT: nước dư vượt ngưỡng 4.6 cm tự tràn zíc-zắc xuống tầng dưới &amp; quay về bình chứa.</text>
+            </svg>
+          </div>
+          <p id="overflow-explain" class="diagram-caption">
+            <strong>Kiểu chuẩn 3D (Bulkhead thành bên):</strong> Khoan tâm lỗ cách đáy khay đúng <strong>4.6 cm</strong>, kẹp gioăng EPDM trong–ngoài và gắn chụp lưới chắn rễ bên trong.
+          </p>
+        </div>
+
+        <!-- Diagram 2: 1:1 NetCup & Capillary Wicking Pad Cross-Section -->
+        <div class="diagram-card">
+          <div class="diagram-head">
+            <div>
+              <h3>2. Mặt cắt Rọ trồng &amp; Miếng đệm thấm hút mao dẫn</h3>
+              <p class="diagram-sub">Giải thích vì sao thiếu miếng đệm thấm hút sẽ làm chết hạt / cây con</p>
+            </div>
+            <div class="segmented" role="group" aria-label="Giai đoạn phát triển cây">
+              <button type="button" class="seg-btn active" data-plant-stage="seedling" aria-pressed="true">Cây con (Ngày 1–10)</button>
+              <button type="button" class="seg-btn" data-plant-stage="mature" aria-pressed="false">Cây lớn (Ngày 11–30)</button>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="svg-cup" viewBox="0 0 640 280" width="100%" role="img" aria-label="Mặt cắt rọ trồng 5 cm, mút xốp, khoảng hở 2 cm, miếng đệm thấm hút và mực nước 4.6 cm">
+              <rect width="640" height="280" rx="10" fill="#09111b"/>
+              <!-- Tray wall & lid -->
+              <rect x="60" y="102" width="520" height="156" rx="4" fill="#111c2b" stroke="#475569" stroke-width="2"/>
+              <rect x="52" y="92" width="536" height="12" rx="3" fill="#334155"/>
+              <!-- Water 4.6 cm (102 + 56 = 158 surface -> bottom 258 = 100px = 4.6cm) -->
+              <rect x="62" y="158" width="516" height="98" fill="rgba(56,189,248,0.28)"/>
+              <line x1="62" y1="158" x2="578" y2="158" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 3"/>
+
+              <!-- Left Dimension Annotations -->
+              <line x1="36" y1="104" x2="36" y2="158" stroke="#fbbf24" stroke-width="1.5"/>
+              <text x="32" y="135" text-anchor="end" fill="#fde68a" font-size="11" font-weight="700" transform="rotate(-90 32 135)">Khí 2.6 cm</text>
+              <line x1="36" y1="158" x2="36" y2="256" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="32" y="210" text-anchor="end" fill="#7dd3fc" font-size="11" font-weight="700" transform="rotate(-90 32 210)">Nước 4.6 cm</text>
+
+              <!-- Net Cup Ø5.0 cm (depth dips below water surface at 158) -->
+              <polygon points="245,92 395,92 372,182 268,182" fill="rgba(15,23,42,0.75)" stroke="#94a3b8" stroke-width="2.5"/>
+              <!-- Slotted bottom indicators -->
+              <line x1="280" y1="182" x2="360" y2="182" stroke="#09111b" stroke-width="4" stroke-dasharray="6 6"/>
+
+              <!-- Clay Pebbles (light blockers around FoamPlug) -->
+              <g fill="#b45309" stroke="#78350f" stroke-width="1">
+                <circle cx="266" cy="100" r="8"/><circle cx="279" cy="102" r="7"/>
+                <circle cx="362" cy="102" r="7"/><circle cx="375" cy="100" r="8"/>
+              </g>
+
+              <!-- Foam Plug (bottom sits at y = 116 -> 42px = 2.0 cm above water surface y = 158!) -->
+              <rect x="292" y="80" width="56" height="36" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+              <text x="320" y="102" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Mút xốp</text>
+
+              <!-- Capillary Wicking Pad & Strips bridging the 2.0 cm air gap -->
+              <rect x="286" y="116" width="68" height="8" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+              <path d="M 304 124 L 304 202 Q 320 212 336 202 L 336 124" fill="none" stroke="#fef3c7" stroke-width="8" stroke-linecap="round"/>
+              <path class="wick-pulse" d="M 304 200 L 304 124" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="5 5"/>
+              <path class="wick-pulse" d="M 336 200 L 336 124" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="5 5"/>
+
+              <!-- Air gap highlight bracket (2.0 cm) -->
+              <line x1="226" y1="116" x2="226" y2="158" stroke="#f43f5e" stroke-width="2"/>
+              <text x="220" y="140" text-anchor="end" fill="#fda4af" font-size="11" font-weight="700">Hở 2.0 cm!</text>
+
+              <!-- Seedling Plant -->
+              <g id="stage-seedling">
+                <path d="M 320 80 C 314 60, 294 52, 286 58 C 296 72, 310 74, 320 80 Z" fill="#22c55e"/>
+                <path d="M 320 80 C 326 60, 346 52, 354 58 C 344 72, 330 74, 320 80 Z" fill="#4ade80"/>
+                <!-- Short seedling roots inside pad -->
+                <path d="M 314 116 C 312 128, 308 134, 310 144 M 326 116 C 328 126, 332 132, 329 140" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>
+              </g>
+
+              <!-- Mature Plant -->
+              <g id="stage-mature" style="display:none">
+                <path d="M 320 80 C 300 40, 250 38, 240 54 C 266 74, 296 76, 320 80 Z" fill="#16a34a"/>
+                <path d="M 320 80 C 340 40, 390 38, 400 54 C 374 74, 344 76, 320 80 Z" fill="#22c55e"/>
+                <path d="M 320 80 C 308 32, 292 20, 284 36 C 298 56, 312 68, 320 80 Z" fill="#4ade80"/>
+                <path d="M 320 80 C 332 32, 348 20, 356 36 C 342 56, 328 68, 320 80 Z" fill="#86efac"/>
+                <!-- Long deep roots submerged in 4.6 cm water -->
+                <path d="M 308 116 C 298 156, 284 188, 294 236 M 320 116 C 316 164, 328 196, 318 242 M 332 116 C 342 156, 352 192, 344 232" fill="none" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+
+              <!-- Right Callouts -->
+              <g font-size="11" fill="#e2e8f0">
+                <line x1="382" y1="100" x2="424" y2="100" stroke="#f59e0b" stroke-width="1"/>
+                <text x="430" y="104" fill="#fcd34d" font-weight="600">Đất nung LECA (chắn sáng)</text>
+
+                <line x1="354" y1="120" x2="424" y2="128" stroke="#fef3c7" stroke-width="1"/>
+                <text x="430" y="132" fill="#fef3c7" font-weight="600">Miếng đệm thấm hút</text>
+
+                <line x1="340" y1="186" x2="424" y2="186" stroke="#38bdf8" stroke-width="1"/>
+                <text x="430" y="190" fill="#7dd3fc" font-weight="600">Dải bấc cotton mao dẫn</text>
+
+                <line x1="380" y1="226" x2="424" y2="226" stroke="#10b981" stroke-width="1"/>
+                <text x="430" y="230" fill="#6ee7b7" font-weight="600">Nước dinh dưỡng (600–900 ppm)</text>
+              </g>
+            </svg>
+          </div>
+          <p id="stage-explain" class="diagram-caption">
+            <strong>Giai đoạn cây con (Ngày 1–10):</strong> Rễ chưa dài tới mặt nước. <strong>Miếng đệm &amp; dải bấc cotton</strong> hút nước mao dẫn đi ngược lên vượt khoảng hở 2.0 cm, giữ ẩm liên tục cho mút xốp.
+          </p>
+        </div>
+
+        <!-- Timer & Operation Rhythm -->
+        <div class="ops-grid">
+          <div class="ops-card">
+            <h3>Lịch hẹn giờ Bơm 12V</h3>
+            <p class="ops-big">15 phút BẬT / 90–120 phút TẮT</p>
+            <p>Cân bằng oxy hòa tan và luân chuyển dinh dưỡng đều cả 3 tầng. Trời nóng &gt;32°C rút ngắn thời gian nghỉ xuống 60 phút.</p>
+          </div>
+          <div class="ops-card">
+            <h3>Lịch đèn LED quang hợp</h3>
+            <p class="ops-big">12 – 14 giờ / ngày</p>
+            <p>Bật buổi sáng – tối cố định, tắt 10–12 giờ ban đêm để cây nghỉ và tổng hợp dinh dưỡng. Dễ dàng tắt riêng từng tầng.</p>
+          </div>
+        </div>
+
+        <!-- Troubleshooting -->
+        <div class="diagram-card">
+          <h3>3. Bắt bệnh nhanh 5 lỗi thực tế thường gặp</h3>
+          <div id="troubleshooting-list" class="trouble-list"></div>
+        </div>
+      </div>
+    </aside>
   </main>
 
-  <!-- Modal Tổng hợp linh kiện (Full BOM) -->
-  <div id="bom-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="bom-modal-title">
-    <div class="modal-backdrop" data-close-modal="bom-modal"></div>
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div>
-          <h2 id="bom-modal-title">Bảng tổng hợp linh kiện toàn hệ thống</h2>
-          <p class="modal-sub">Đối chiếu trực tiếp từ mô hình Blender <code>mo_hinh_thuy_canh_3_tang_tuoi_tu_dong.blend</code></p>
+  <!-- Tab 3: Full Practical Supplies, DIY 1A Comparison & Searchable 364-Part BOM -->
+  <section id="bom-workspace" class="bom-workspace" hidden aria-label="Vật tư thực tế, chi phí DIY và BOM 364 chi tiết">
+    <div class="bom-container">
+      <!-- Cost Comparison Hero -->
+      <div id="diy-summary-cards" class="diy-hero-grid"></div>
+
+      <!-- Practical Accessories Checklist (things easily forgotten!) -->
+      <div class="panel-card">
+        <div class="section-head-row">
+          <div>
+            <h2>1. Checklist 10 vật tư &amp; dụng cụ thực tế dễ bị sót nhất</h2>
+            <p class="panel-sub">Đánh dấu kiểm tra trước khi bắt đầu lắp ráp (tự động lưu trên trình duyệt)</p>
+          </div>
+          <span id="practical-progress" class="count-pill">0/10 đã có</span>
         </div>
-        <button id="btn-close-bom" class="btn btn-secondary btn-close-modal" type="button" data-close-modal="bom-modal" aria-label="Đóng bảng tổng hợp BOM">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12"/>
-          </svg>
-          <span>Đóng</span>
-        </button>
+        <div id="practical-checklist-grid" class="practical-grid"></div>
       </div>
-      <div class="modal-body">
-        <div id="summary-specs" class="specs-grid"></div>
+
+      <!-- Cost Comparison Table: Showcase 3D vs DIY 1A -->
+      <div class="panel-card">
+        <div class="section-head-row">
+          <div>
+            <h2>2. So sánh Bản chuẩn trưng bày 3D vs Phương án 1A Siêu tiết kiệm</h2>
+            <p class="panel-sub">Tổng hợp trực tiếp từ bảng dự toán &amp; danh sách mua sắm dự án</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="bom-table full-bom">
+            <thead>
+              <tr>
+                <th>Hạng mục</th>
+                <th>Bản chuẩn đẹp như 3D</th>
+                <th>Giá bản 3D</th>
+                <th>Phương án 1A (DIY tiết kiệm)</th>
+                <th>Giá 1A</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Plan 1A Shopee / Lazada Links -->
+      <div class="panel-card">
+        <div class="section-head-row">
+          <div>
+            <h2>3. Danh sách 10 món Phương án 1A (Shopee / Lazada — 640,818 ₫)</h2>
+            <p class="panel-sub">Chưa gồm phí ship, dung dịch dinh dưỡng AB, bấc thấm cotton và bút đo TDS</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="bom-table full-bom">
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Sản phẩm</th>
+                <th>Phân loại chọn đúng</th>
+                <th>Sàn</th>
+                <th>SL</th>
+                <th>Thành tiền</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody id="plan1a-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Full Searchable 364-Part Technical BOM -->
+      <div class="panel-card">
+        <div class="section-head-row">
+          <div>
+            <h2>4. Bảng tổng hợp BOM toàn hệ thống (364 chi tiết 3D)</h2>
+            <p class="panel-sub">311 chi tiết Blender gốc + 53 chi tiết phụ kiện thực tế — bấm “Xem trên 3D” để nhảy thẳng tới linh kiện</p>
+          </div>
+          <div class="bom-filters">
+            <input id="bom-search" class="search-input" type="search" placeholder="Tìm tên linh kiện (VD: thấm hút, gioăng, bơm...)" aria-label="Tìm kiếm linh kiện BOM">
+            <select id="bom-phase-filter" class="preset-select" aria-label="Lọc theo nhóm lắp ráp">
+              <option value="all">Tất cả nhóm</option>
+            </select>
+          </div>
+        </div>
         <div class="table-wrap">
           <table class="bom-table full-bom">
             <thead>
@@ -297,6 +696,7 @@
                 <th>Tên linh kiện</th>
                 <th>Số lượng</th>
                 <th>Kích thước (<span class="unit-label">cm</span>)</th>
+                <th>Định vị</th>
               </tr>
             </thead>
             <tbody id="full-bom-body"></tbody>
@@ -304,7 +704,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <script type="module" src="./app.js"></script>
 </body>
